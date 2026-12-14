@@ -51,7 +51,7 @@ const Card: React.FC<{lines: string[]; x: number; y: number}> = ({lines, x, y}) 
   const f = useCurrentFrame();
   const o = interpolate(f, [6, 18], [0, 1], clamp);
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: 760, opacity: o, transform: `translateY(${(1 - o) * 20}px)`, fontFamily: 'Helvetica, Arial, sans-serif', fontWeight: 800, fontSize: 74, lineHeight: 1.08, color: '#fff', WebkitTextStroke: '3px #111', textShadow: '0 4px 0 #111'}}>
+    <div style={{position: 'absolute', left: x / 2, top: y / 2, width: 380, opacity: o, transform: `translateY(${(1 - o) * 10}px)`, fontFamily: 'Helvetica, Arial, sans-serif', fontWeight: 800, fontSize: 37, lineHeight: 1.08, color: '#fff', WebkitTextStroke: '1.5px #111', textShadow: '0 2px 0 #111'}}>
       {lines.map((l, i) => <div key={i}>{l}</div>)}
     </div>
   );

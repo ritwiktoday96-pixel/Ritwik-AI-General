@@ -1,13 +1,14 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, interpolate, useCurrentFrame, Easing} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, staticFile, interpolate, useCurrentFrame, Easing} from 'remotion';
 import {Rickk, IDLE, RickkPose} from './Rickk';
 import {JointFig} from './JointFig';
 import scenes from './scenes.json';
+import voDur from './vo-durations.json';
 
 export const FPS = 24;
 const WPS = 2.5; // words per second, placeholder until real voice exists
 const PAD = 0.8;
-export const durations = scenes.map((s) => Math.round((s.words / WPS + PAD) * FPS));
+export const durations = scenes.map((s, i) => Math.round(((voDur as number[])[i] ?? s.words / WPS) * FPS + PAD * FPS));
 export const TOTAL = durations.reduce((a, b) => a + b, 0);
 const ease = Easing.inOut(Easing.cubic);
 const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
@@ -148,7 +149,7 @@ export const Animatic: React.FC = () => {
     <AbsoluteFill>
       {durations.map((d, i) => {
         const s = start; start += d;
-        return <Sequence key={i} from={s} durationInFrames={d}><Scene i={i} /></Sequence>;
+        return <Sequence key={i} from={s} durationInFrames={d}><Scene i={i} /><Audio src={staticFile(`vo/s${i}.wav`)} startFrom={0} /></Sequence>;
       })}
     </AbsoluteFill>
   );

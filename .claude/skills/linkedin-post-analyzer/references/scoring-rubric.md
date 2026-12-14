@@ -61,7 +61,7 @@ Primary audience: content marketers, early-stage founders, AI builders, healthca
 Definitions used here:
 - **AEO** (Answer Engine Optimisation): content that can be lifted as a direct answer to a question.
 - **GEO** (Generative Engine Optimisation): content that LLM-based engines (ChatGPT, Perplexity, Gemini, Claude) are likely to cite or paraphrase.
-- **AIO**: here, Google **AI Overviews** visibility. (Some people use AIO to mean "AI optimisation" generally — confirm with Ritwik if he means something else.)
+- **AIO**: Google **AI Overviews** visibility. Google states AI Overviews use the same core ranking and quality systems as Search, with no special markup required — so a post must be (a) public and indexable, (b) helpful/people-first, and (c) clearly answer a searchable question.
 
 Scope caveat: LinkedIn posts are partly gated and less consistently crawled than web pages. Treat this dimension as "how quotable and citation-ready is this post (and its repurposed blog/newsletter version)?", not a promise of AI visibility.
 
@@ -72,6 +72,7 @@ Scope caveat: LinkedIn posts are partly gated and less consistently crawled than
 | Entity clarity | Named tools, frameworks, people, places, roles (Claude, n8n, "content brief", "biomechanics") — unambiguous | Pronouns and vague "this thing" | *heuristic* (entity-based search) |
 | Query match | Post maps to a question someone actually asks ("how to…", "what is…", "X vs Y") — ideally stated in the post | No identifiable query | *heuristic* (AEO practice) |
 | Author signal | Clear first-hand experience/credential tied to the claim ("I've built 12 agents as a non-CS content marketer") | No expertise signal | Google's E-E-A-T guidance (experience, expertise) |
+| Google AIO fit | Searchable topic phrase appears in the first line (public LinkedIn post pages typically use the opening text as the page title — *heuristic*); post is public; answers one query fully | Hook is pure tease with no topic words; tag-list/thank-you post | Google Search Central, "AI features and your website" + *heuristic* |
 
 Penalise: unsourced stats (−2 evidence density — also a credibility risk), clickbait with no answer (−2 extractable claims).
 
@@ -83,6 +84,7 @@ Penalise: unsourced stats (−2 evidence density — also a credibility risk), c
 |---|---|---|
 | Aggarwal et al., "GEO: Generative Engine Optimization", KDD 2024 (Princeton/IIT Delhi) — arxiv.org/abs/2311.09735 | Statistics, citations, quotations improve visibility in generative engines; keyword stuffing doesn't | Peer-reviewed |
 | Google Search Central — "Creating helpful, reliable, people-first content" (E-E-A-T) | Author experience/expertise signals | Official guidance |
+| Google Search Central — "AI features and your website" (developers.google.com/search/docs/appearance/ai-features) | AI Overviews use standard Search eligibility; no special optimisation required | Official guidance |
 | Flesch Reading Ease formula (Flesch, 1948) | Readability metric | Standard |
 | charlie947/social-media-skills `post-scorer` (GitHub) | Prior art: 5-criteria 1–10 scorer with hook + voice-file matching | Reference design only |
 | See-more cut-off (~140 mobile / ~210 desktop chars), hook formulas, LinkedIn formatting norms | Hook and readability heuristics | *Heuristic* — practitioner consensus, not official |

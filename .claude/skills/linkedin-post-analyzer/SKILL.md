@@ -17,15 +17,15 @@ Scores a LinkedIn post out of 100 and tells Ritwik exactly what to fix before pu
 
 ## Step 1 — Run the deterministic checks
 
-Save the post to a temp file in the scratchpad and run:
+Save the post to a temp file and run the script that ships inside this skill's folder (works in Claude Code and Cowork):
 
 ```bash
-python3 .claude/skills/linkedin-post-analyzer/scripts/analyze_post.py <post.txt>
+python3 <this skill's folder>/scripts/analyze_post.py <post.txt>
 ```
 
 It returns JSON with: word/character counts, hook text and length, the text visible before the "…see more" cut-off, Flesch Reading Ease, average/max words per line, longest paragraph, banned buzzwords, AI-tell phrases, hashtag count, whether a P.S. exists, whether it starts with "I", and counts of numbers, questions and named sources.
 
-Use these numbers as evidence. Do not re-derive them by eye.
+Use these numbers as evidence. Do not re-derive them by eye. If code execution is unavailable, estimate the same metrics manually and label them "estimated".
 
 ## Step 2 — Score the 5 dimensions
 
@@ -37,7 +37,7 @@ Read the rubric in `references/scoring-rubric.md` and the voice profile in `refe
 | 2 | Hook strength | 20 | Urgency, lucrativeness, crispness (+ see-more fit) |
 | 3 | Readability | 15 | Script metrics + scannability |
 | 4 | Audience relevance | 20 | Persona fit, pillar fit, pain/payoff specificity |
-| 5 | AEO / GEO / AIO relevance | 20 | Extractable claims, evidence density, entity clarity, query match, author signal |
+| 5 | AEO / GEO / AIO relevance | 20 | Extractable claims, evidence density, entity clarity, query match, author signal, Google AI Overviews fit |
 
 **Dimension score** = mean of its sub-scores (0–10). **Total** = Σ(dimension score × weight ÷ 10), out of 100.
 
